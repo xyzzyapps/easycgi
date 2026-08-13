@@ -1,0 +1,29 @@
+# systemd unit for easycgi
+# Install:
+#   sudo cp deploy/easycgi.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now easycgi
+#
+# Prefer binding to 127.0.0.1 and terminating TLS on nginx/Caddy/Traefik.
+
+[Unit]
+Description=easycgi multi-language CGI server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/easycgi
+ExecStart=/usr/local/bin/easycgi -addr 127.0.0.1:8080 -trust-proxy -sqlite /var/log/easycgi/easycgi.db -root /var/www/easycgi
+Restart=on-failure
+RestartSec=2
+# Hardening (optional)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/easycgi /var/www/easycgi
+# Environment=EASYCGI_DEBUG=0
+
+[Install]
+WantedBy=multi-user.target

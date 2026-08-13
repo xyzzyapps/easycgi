@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ERB board</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%
+  require "json"
+  root = ENV["DOCUMENT_ROOT"].to_s
+  root = Dir.pwd if root.empty?
+  wall = File.join(root, "data", "wall.jsonl")
+  visits_f = File.join(root, "data", "visits.json")
+  messages = []
+  if File.exist?(wall)
+    File.readlines(wall).reverse.each do |line|
+      begin
+        messages << JSON.parse(line)
+      rescue JSON::ParserError
+      end
+      break if messages.size >= 40
+    end
+  end
+  visits = File.exist?(visits_f) ? (JSON.parse(File.read(visits_f)) rescue {}) : {}
+  # record that ERB rendered the board
+  visits["erb"] = visits.fetch("erb", 0) + 1
+  Dir.mkdir(File.join(root, "data")) unless Dir.exist?(File.join(root, "data"))
+  File.write(visits_f, JSON.pretty_generate(visits))
+%>
+  <p class="pill">erb · board renderer</p>
+  <h1>Wall rendered by Ruby ERB</h1>
+  <p class="muted">Read-only view of <code>data/wall.jsonl</code> (bumps <code>erb</code> visit count).</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>From</th><th>Message</th><th>Path</th><th>UTC</th></tr></thead>
+      <tbody>
+      <% if messages.empty? %>
+        <tr><td colspan="4" class="muted">Empty — post via <a href="/php/compose">PHP</a> or visit greeters.</td></tr>
+      <% end %>
+      <% messages.each do |m| %>
+        <tr>
+          <td><span class="pill"><%= m["from"] %></span></td>
+          <td><%= m["text"] %></td>
+          <td><code><%= m["path"] %></code></td>
+          <td class="muted"><%= m["ts"] %></td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Visits</h2>
+    <pre><%= JSON.pretty_generate(visits) %></pre>
+  </div>
+  <p>
+    <a href="/php/compose">compose (PHP)</a> ·
+    <a href="/api/wall">raw JSON</a> ·
+    <a href="/js/hello/transform">let Node riff</a> ·
+    <a href="/">hub</a>
+  </p>
+</body>
+</html>

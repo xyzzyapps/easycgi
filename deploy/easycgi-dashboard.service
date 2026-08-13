@@ -1,0 +1,22 @@
+# systemd unit for easycgi-dashboard
+# Bind to loopback — the UI has no authentication.
+
+[Unit]
+Description=easycgi SQLite analytics dashboard
+After=network.target easycgi.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/log/easycgi
+ExecStart=/usr/local/bin/easycgi-dashboard -db /var/log/easycgi/easycgi.db -addr 127.0.0.1:9090
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/easycgi
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Go template bridge</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <p class="pill">go html/template · built-in</p>
+  <h1>Hello {{if .name}}{{.name}}{{else}}visitor{{end}}</h1>
+  <p class="muted">
+    Templates cannot write the wall by themselves — they <strong>orchestrate</strong>
+    by linking into the interactive scripts with your message as query params.
+  </p>
+  <div class="card">
+    <p>Your shout: <code>{{if .shout}}{{.shout}}{{else}}(none){{end}}</code></p>
+    <p>PATH_INFO: <code>{{.PATH_INFO}}</code></p>
+    <p>Query: <code>{{.QUERY_STRING}}</code></p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Send this name into other languages</h2>
+    <ul>
+      <li><a href="/php/compose">Open PHP compose</a> (type the same name there)</li>
+      <li><a href="/py/hello/{{if .name}}{{.name}}{{else}}from-tmpl{{end}}">Python greeter with PATH_INFO=name</a></li>
+      <li><a href="/rb/hello/{{if .name}}{{.name}}{{else}}from-tmpl{{end}}">Ruby greeter</a></li>
+      <li><a href="/api/wall">Inspect shared JSON wall</a></li>
+      <li><a href="/board">ERB board of everything posted</a></li>
+    </ul>
+  </div>
+  <p>
+    <a href="/tmpl/greet?name=Ada&amp;shout=hi">example query</a> ·
+    <a href="/">hub</a>
+  </p>
+</body>
+</html>

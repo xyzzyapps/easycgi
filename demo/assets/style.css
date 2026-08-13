@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0f1115;
+  --card: #171a21;
+  --text: #e8eaed;
+  --muted: #9aa3b2;
+  --accent: #8b9cf7;
+  --border: #2a2f3a;
+  --ok: #34d399;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f5f7;
+    --card: #fff;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --accent: #3b4cca;
+    --border: #e2e5eb;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+h1 { font-size: 1.75rem; letter-spacing: -0.02em; margin: 0 0 .5rem; }
+h2 { font-size: 1.1rem; margin: 1.75rem 0 .75rem; color: var(--accent); }
+a { color: var(--accent); }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+code {
+  background: color-mix(in srgb, var(--card) 80%, var(--border));
+  padding: .1em .35em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  overflow: auto;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin: .75rem 0;
+}
+.grid {
+  display: grid;
+  gap: .65rem;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+.grid a {
+  display: block;
+  text-decoration: none;
+  padding: .75rem .9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.grid a:hover { border-color: var(--accent); }
+.grid strong { display: block; color: var(--text); }
+.grid span { color: var(--muted); font-size: .85rem; }
+.muted { color: var(--muted); }
+.pill {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .15rem .45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+}
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: .75rem; text-transform: uppercase; }

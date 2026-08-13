@@ -1,0 +1,25 @@
+# binaries
+easycgi
+easycgi.exe
+easycgi-dashboard
+easycgi-dashboard.exe
+simple-cgi-server
+*.exe
+!examples/**
+!demo/bin/
+demo/bin/*.pdb
+*.db
+*.db-wal
+*.db-shm
+demo/data/*.json
+demo/data/*.jsonl
+!demo/data/.gitkeep
+
+# ide / os
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# go
+/vendor/

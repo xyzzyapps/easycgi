@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>easycgi static</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <h1>Static file server</h1>
+  <p>HTML/CSS/images are served from the document root alongside CGI scripts.</p>
+  <ul>
+    <li><a href="/">/</a> → <code>index.py</code> (CGI wins over static)</li>
+    <li><a href="/hello">/hello</a> → CGI</li>
+    <li><a href="/hello/from/path">/hello/from/path</a> → PATH_INFO</li>
+    <li><a href="/api/echo/test">/api/echo/test</a></li>
+    <li><a href="/assets/style.css">/assets/style.css</a> → static</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* example static asset */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+a { color: #3b4cca; }
+code {
+  background: #f0f2f5;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}

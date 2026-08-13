@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Go html/template</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <h1>Go html/template</h1>
+  <p>Hello, <strong>{{if .name}}{{.name}}{{else}}world{{end}}</strong>.</p>
+  <p>PATH_INFO = <code>{{.PATH_INFO}}</code></p>
+  <p>QUERY_STRING = <code>{{.QUERY_STRING}}</code></p>
+  <p>Method = <code>{{.Method}}</code></p>
+  <p><a href="/greet?name=easycgi">/greet?name=easycgi</a> · <a href="/">Home</a></p>
+</body>
+</html>

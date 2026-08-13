@@ -1,0 +1,69 @@
+<?php
+header("Content-Type: text/html; charset=utf-8");
+$root = getenv("DOCUMENT_ROOT") ?: getcwd();
+$data = $root . DIRECTORY_SEPARATOR . "data";
+if (!is_dir($data)) mkdir($data, 0777, true);
+$wall = $data . DIRECTORY_SEPARATOR . "wall.jsonl";
+$posted = null;
+
+$method = $_SERVER["REQUEST_METHOD"] ?? getenv("REQUEST_METHOD") ?: "";
+if (strtoupper((string)$method) === "POST") {
+  // php-cgi exposes the body on php://input; fall back to stdin for odd setups.
+  $raw = file_get_contents("php://input");
+  if ($raw === false || $raw === "") {
+    $n = (int)(getenv("CONTENT_LENGTH") ?: ($_SERVER["CONTENT_LENGTH"] ?? 0));
+    $raw = $n > 0 ? (string)file_get_contents("php://stdin") : "";
+  }
+  // Prefer PHP's already-parsed form when available.
+  if (!empty($_POST)) {
+    $form = $_POST;
+  } else {
+    parse_str($raw, $form);
+  }
+  $text = trim((string)($form["text"] ?? ""));
+  $name = trim((string)($form["name"] ?? "guest"));
+  if ($text === "") $text = "(empty)";
+  $msg = [
+    "ts" => gmdate("Y-m-d\\TH:i:s\\Z"),
+    "from" => "php-form",
+    "text" => $name . ": " . $text,
+    "path" => getenv("PATH_INFO") ?: "",
+    "role" => "composer",
+  ];
+  file_put_contents($wall, json_encode($msg, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+  $visitsF = $data . DIRECTORY_SEPARATOR . "visits.json";
+  $visits = is_file($visitsF) ? (json_decode(file_get_contents($visitsF), true) ?: []) : [];
+  $visits["php-form"] = ($visits["php-form"] ?? 0) + 1;
+  file_put_contents($visitsF, json_encode($visits, JSON_PRETTY_PRINT));
+  $posted = $msg;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Compose</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <p class="pill">php · compose</p>
+  <h1>Write on the wall</h1>
+  <?php if ($posted): ?>
+  <div class="card">
+    <p>Saved — other languages will see this on the hub / ERB board / Perl stats.</p>
+    <pre><?= htmlspecialchars($posted["text"]) ?></pre>
+  </div>
+  <?php endif; ?>
+  <form method="POST" action="/php/compose" class="card">
+    <p><label>Name <input name="name" value="guest"></label></p>
+    <p><label>Message <input name="text" style="width:100%" placeholder="Hello from PHP form"></label></p>
+    <p><button type="submit">Post to shared wall</button></p>
+  </form>
+  <p>
+    <a href="/board">view board (ERB)</a> ·
+    <a href="/pl/hello">Perl word stats</a> ·
+    <a href="/js/hello/after-php">Node riff</a> ·
+    <a href="/">hub</a>
+  </p>
+</body>
+</html>
